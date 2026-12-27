@@ -1,0 +1,11 @@
+#!/bin/bash
+set -e
+if [[ "$1" = -sdk && "$2" = macosx && ( "$3" = metal || "$3" = metallib ) ]]; then
+  tools=(/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain*/Metal.xctoolchain/usr/bin/"$3")
+  if [[ -x "${tools[0]}" ]]; then
+    shift 3
+    export SDKROOT="$(/usr/bin/xcrun --sdk macosx --show-sdk-path)"
+    exec "${tools[0]}" "$@"
+  fi
+fi
+exec /usr/bin/xcrun "$@"

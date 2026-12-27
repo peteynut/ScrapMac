@@ -1,0 +1,33 @@
+{
+  "name": "ScrapMechanic-Recomp",
+  "target": "win64",
+  "game_folder": "Scrap Mechanic",
+  "game_file": "Release/ScrapMechanic.exe",
+  "env_prefix": "SCRAPMECHANIC",
+  "modules": [
+    {
+      "name": "concrt140",
+      "file": "concrt140.dll"
+    },
+    {
+      "name": "fmod",
+      "file": "fmod.dll"
+    },
+    {
+      "name": "fmodstudio",
+      "file": "fmodstudio.dll"
+    },
+    {
+      "name": "assimp",
+      "file": "assimp.dll"
+    },
+    {
+      "name": "freeimage",
+      "file": "FreeImage.dll"
+    },
+    {
+      "name": "d3dcompiler_47",
+      "file": "d3dcompiler_47.dll"
+    }
+  ]
+}
