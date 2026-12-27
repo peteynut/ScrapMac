@@ -103,6 +103,15 @@ def build_ui(contents, temp, sparkle):
         '-o',contents/'MacOS/ScrapMac',env=env)
 
 
+def sign_sparkle(framework, seal):
+    # The upstream bundle contains ad hoc helper signatures. Apple scans each
+    # executable, so sign inside out before sealing the framework and app.
+    version = framework/'Versions/B'
+    for item in ('Autoupdate', 'Updater.app', 'XPCServices/Installer.xpc', 'XPCServices/Downloader.xpc'):
+        seal(version/item)
+    seal(framework)
+
+
 def sign(app, temp, identity):
     resources = app/'Contents/Resources'
     framework = app/'Contents/Frameworks/Sparkle.framework'
@@ -127,8 +136,7 @@ def sign(app, temp, identity):
         with ThreadPoolExecutor(max_workers=4) as pool:
             list(pool.map(seal, libs))
         seal(resources/'python/bin/python3')
-        # Keep Sparkle's upstream nested signatures. Embed & Sign its framework.
-        seal(framework)
+        sign_sparkle(framework, seal)
     seal(app)
     run('/usr/bin/codesign','--verify','--deep','--strict',app)
     run(resources/'python/bin/python3','-B','-I','-c',
